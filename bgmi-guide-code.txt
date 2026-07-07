@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+    <!-- ============================================================ -->
+    <!-- BGMI Ultimate Guide — Complete SPA Website                     -->
+    <!-- Battlegrounds Mobile India — For Indian/SEA Players            -->
+    <!-- Zero dependencies, Tailwind v3 CDN + Vanilla JS                -->
+    <!-- ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BGMI Ultimate Guide — Redeem codes, weapon loadouts, sensitivity settings, map strategies, rank tips, bug fixes for Battlegrounds Mobile India players in India & Southeast Asia.">
+    <meta name="keywords" content="BGMI, Battlegrounds Mobile India, redeem codes, weapon guide, sensitivity settings, map guide, rank push tips, BGMI bugs fix, PUBG Mobile India">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="BGMI Ultimate Guide — Best Loadouts, Codes & Tips">
+    <meta property="og:description" content="Free BGMI redeem codes, pro sensitivity settings, gun guides, map strategies & more.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#165DFF">
+    <title>BGMI Ultimate Guide — Codes, Guns, Sensitivity & Maps</title>
+
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        bgmi: {
+                            50:  '#e8f0ff',
+                            100: '#c5d9ff',
+                            200: '#9ec0ff',
+                            300: '#78a7ff',
+                            400: '#5b93ff',
+                            500: '#165DFF', // Primary esports blue
+                            600: '#1452e6',
+                            700: '#1147cc',
+                            800: '#0f3db3',
+                            900: '#0a2d80',
+                        },
+                        dark: {
+                            50:  '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#1e293b',
+                            800: '#0f172a',
+                            900: '#020617',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ============================================================ -->
+    <!-- Custom CSS                                                     -->
+    <!-- ============================================================ -->
+    <style>
+        /* ---------- Base ---------- */
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+
+        /* ---------- Page Sections ---------- */
+        .page-section { display: none; }
+        .page-section.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ---------- Card Hover ---------- */
+        .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .card-hover:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+
+        /* ---------- Button Glow ---------- */
+        .btn-glow { position: relative; overflow: hidden; }
+        .btn-glow::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.2) 50%, transparent 60%); transform: translateX(-100%); transition: transform 0.5s; }
+        .btn-glow:hover::after { transform: translateX(100%); }
+
+        /* ---------- Toast ---------- */
+        .toast-popup { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px); z-index: 9999; background: #0f172a; color: #fff; padding: 12px 28px; border-radius: 999px; font-size: 14px; font-weight: 500; pointer-events: none; opacity: 0; transition: all 0.3s ease; white-space: nowrap; box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+        .toast-popup.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .toast-popup.success { background: #16a34a; }
+
+        /* ---------- Hamburger ---------- */
+        .hamburger-line { display: block; width: 24px; height: 2px; background: currentColor; border-radius: 2px; transition: all 0.3s ease; }
+        .hamburger-line + .hamburger-line { margin-top: 6px; }
+        .hamburger.open .hamburger-line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .hamburger.open .hamburger-line:nth-child(2) { opacity: 0; }
+        .hamburger.open .hamburger-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        /* ---------- Banner Carousel ---------- */
+        .carousel-slide { display: none; animation: slideIn 0.5s ease; }
+        .carousel-slide.active { display: block; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+        .carousel-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.3s; }
+        .carousel-dot.active { background: #fff; width: 28px; border-radius: 5px; }
+
+        /* ---------- Weapon Card Gradient ---------- */
+        .weapon-card { border-left: 4px solid #165DFF; }
+
+        /* ---------- Code Badge ---------- */
+        .code-badge-active { background: #16a34a; color: #fff; }
+        .code-badge-expired { background: #dc2626; color: #fff; }
+
+        /* ---------- Custom Scrollbar ---------- */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+        .dark ::-webkit-scrollbar-track { background: #1e293b; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+        /* ---------- Accordion ---------- */
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+        .accordion-content.open { max-height: 500px; }
+
+        /* ---------- Map point pulse ---------- */
+        @keyframes pulse-dot { 0%,100% { box-shadow: 0 0 0 0 rgba(22,93,255,0.6); } 50% { box-shadow: 0 0 0 12px rgba(22,93,255,0); } }
+        .map-dot { animation: pulse-dot 2s infinite; }
+
+        /* ---------- Responsive table ---------- */
+        .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-dark-800 dark:text-gray-100 min-h-screen transition-colors duration-300">
+
+<!-- ============================================================ -->
+<!-- NAVIGATION BAR                                                 -->
+<!-- ============================================================ -->
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-dark-700/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2 font-extrabold text-xl text-bgmi-500 no-underline" onclick="navigateTo('home')">
+            <span class="text-2xl">🎮</span> BGMI<span class="text-gray-400 font-light">Guide</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+            <a href="#home" data-page="home" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-bgmi-50 dark:hover:bg-dark-600 hover:text-bgmi-500 transition-colors no-underline">Home</a>
+            <a href="#codes" data-page="codes" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-bgmi-50 dark:hover:bg-dark-600 hover:text-bgmi-500 transition-colors no-underline">Redeem Codes</a>
+            <a href="#guns" data-page="guns" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-bgmi-50 dark:hover:bg-dark-600 hover:text-bgmi-500 transition-colors no-underline">Weapons</a>
+            <a href="#sensitivity" data-page="sensitivity" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-bgmi-50 dark:hover:bg-dark-600 hover:text-bgmi-500 transition-colors no-underline">Sensitivity</a>
+            <a href="#maps" data-page="maps" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-bgmi-50 dark:hover:bg-dark-600 hover:text-bgmi-500 transition-colors no-underline">Maps</a>
+            <a href="#rank-tips" data-page="rank-tips" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-bgmi-50 dark:hover:bg-dark-600 hover:text-bgmi-500 transition-colors no-underline">Rank Tips</a>
+            <a href="#bug-fixes" data-page="bug-fixes" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-bgmi-50 dark:hover:bg-dark-600 hover:text-bgmi-500 transition-colors no-underline">Bug Fixes</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2">
+            <!-- Search Toggle (mobile) -->
+            <button onclick="toggleSearch()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-600 transition-colors" aria-label="Search">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </button>
+            <!-- Theme Toggle -->
+            <button onclick="toggleTheme()" id="theme-btn" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-600 transition-colors" aria-label="Toggle theme">
+                <span id="theme-icon-dark" class="hidden dark:inline">☀️</span>
+                <span id="theme-icon-light" class="dark:hidden">🌙</span>
+            </button>
+            <!-- Hamburger -->
+            <button onclick="toggleMobileMenu()" id="hamburger-btn" class="lg:hidden p-2 hamburger flex flex-col justify-center" aria-label="Menu">
+                <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Global Search Bar (desktop) -->
+    <div class="hidden lg:block max-w-7xl mx-auto px-4 pb-3" id="desktop-search">
+        <div class="relative">
+            <input type="text" id="global-search" placeholder="Search weapons, codes, tips..." oninput="handleSearch()"
+                   class="w-full pl-10 pr-4 py-2.5 bg-gray-100 dark:bg-dark-600 border border-gray-200 dark:border-gray-600 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-bgmi-500 focus:border-transparent transition-all">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <div id="search-results" class="absolute top-full mt-1 w-full bg-white dark:bg-dark-700 border border-gray-200 dark:border-gray-600 rounded-xl shadow-xl hidden z-50 max-h-80 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-white dark:bg-dark-700 border-t border-gray-200 dark:border-gray-600">
+        <div class="px-4 py-2">
+            <input type="text" id="mobile-search" placeholder="Search..." oninput="handleMobileSearch()"
+                   class="w-full pl-10 pr-4 py-2.5 bg-gray-100 dark:bg-dark-600 border border-gray-200 dark:border-gray-600 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-bgmi-500">
+        </div>
+        <nav class="flex flex-col px-2 pb-3">
+            <a href="#home" data-page="home" class="mobile-nav-link px-4 py-3 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-bgmi-50 dark:hover:bg-dark-600 no-underline" onclick="closeMobileMenu()">🏠 Home</a>
+            <a href="#codes" data-page="codes" class="mobile-nav-link px-4 py-3 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-bgmi-50 dark:hover:bg-dark-600 no-underline" onclick="closeMobileMenu()">🎁 Redeem Codes</a>
+            <a href="#guns" data-page="guns" class="mobile-nav-link px-4 py-3 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-bgmi-50 dark:hover:bg-dark-600 no-underline" onclick="closeMobileMenu()">🔫 Weapons</a>
+            <a href="#sensitivity" data-page="sensitivity" class="mobile-nav-link px-4 py-3 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-bgmi-50 dark:hover:bg-dark-600 no-underline" onclick="closeMobileMenu()">🎯 Sensitivity</a>
+            <a href="#maps" data-page="maps" class="mobile-nav-link px-4 py-3 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-bgmi-50 dark:hover:bg-dark-600 no-underline" onclick="closeMobileMenu()">🗺️ Maps</a>
+            <a href="#rank-tips" data-page="rank-tips" class="mobile-nav-link px-4 py-3 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-bgmi-50 dark:hover:bg-dark-600 no-underline" onclick="closeMobileMenu()">📈 Rank Tips</a>
+            <a href="#bug-fixes" data-page="bug-fixes" class="mobile-nav-link px-4 py-3 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-bgmi-50 dark:hover:bg-dark-600 no-underline" onclick="closeMobileMenu()">🔧 Bug Fixes</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- MAIN CONTENT CONTAINER                                        -->
+<!-- ============================================================ -->
+<main class="max-w-7xl mx-auto px-4 py-6">
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <section id="page-home" class="page-section active">
+
+        <!-- Hero Banner Carousel -->
+        <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-bgmi-500 to-bgmi-900 text-white mb-8 shadow-xl">
+            <div class="carousel-slide active p-8 sm:p-14">
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <div class="flex-1">
+                        <span class="inline-block bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">🔥 NEW UPDATE</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold mb-3">BGMI 3.6 Update Is Here!</h2>
+                        <p class="text-white/80 text-sm sm:text-base mb-4">New Royale Pass, Frost Map additions, M416 Glacier skin returns. Jump in now and claim your rewards!</p>
+                        <a href="#codes" onclick="navigateTo('codes')" class="inline-block bg-white text-bgmi-600 font-bold px-6 py-3 rounded-xl text-sm hover:bg-gray-100 transition-colors no-underline">Claim Free Codes →</a>
+                    </div>
+                    <div class="flex-shrink-0 w-32 h-32 sm:w-48 sm:h-48 bg-white/10 rounded-2xl flex items-center justify-center text-6xl sm:text-8xl">🎯</div>
+                </div>
+            </div>
+            <div class="carousel-slide p-8 sm:p-14">
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <div class="flex-1">
+                        <span class="inline-block bg-yellow-400/30 text-yellow-200 text-xs font-bold px-3 py-1 rounded-full mb-3">⚡ SEASON 28</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold mb-3">Push to Conqueror This Season!</h2>
+                        <p class="text-white/80 text-sm sm:text-base mb-4">Season 28 ranked meta: M416 + UMP45 combo dominates. Check our pro sensitivity settings to improve your aim.</p>
+                        <a href="#sensitivity" onclick="navigateTo('sensitivity')" class="inline-block bg-white text-bgmi-600 font-bold px-6 py-3 rounded-xl text-sm hover:bg-gray-100 transition-colors no-underline">Pro Sensitivity →</a>
+                    </div>
+                    <div class="flex-shrink-0 w-32 h-32 sm:w-48 sm:h-48 bg-white/10 rounded-2xl flex items-center justify-center text-6xl sm:text-8xl">🏆</div>
+                </div>
+            </div>
+            <div class="carousel-slide p-8 sm:p-14">
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <div class="flex-1">
+                        <span class="inline-block bg-green-400/30 text-green-200 text-xs font-bold px-3 py-1 rounded-full mb-3">🎁 FREE REWARDS</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold mb-3">New Redeem Codes Dropped!</h2>
+                        <p class="text-white/80 text-sm sm:text-base mb-4">Exclusive weapon skins, UC vouchers, and crate coupons. Limited time — claim before they expire!</p>
+                        <a href="#codes" onclick="navigateTo('codes')" class="inline-block bg-white text-bgmi-600 font-bold px-6 py-3 rounded-xl text-sm hover:bg-gray-100 transition-colors no-underline">Get Codes →</a>
+                    </div>
+                    <div class="flex-shrink-0 w-32 h-32 sm:w-48 sm:h-48 bg-white/10 rounded-2xl flex items-center justify-center text-6xl sm:text-8xl">🎁</div>
+                </div>
+            </div>
+            <!-- Carousel Controls -->
+            <button onclick="prevSlide()" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors" aria-label="Previous">‹</button>
+            <button onclick="nextSlide()" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors" aria-label="Next">›</button>
+            <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2" id="carousel-dots"></div>
+        </div>
+
+        <!-- Hot Guides Section -->
+        <h2 class="text-xl font-bold mb-4 mt-8">🔥 Hot Guides</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="card-hover bg-white dark:bg-dark-700 rounded-2xl p-5 border border-gray-100 dark:border-gray-600 cursor-pointer" onclick="navigateTo('guns')">
+                <div class="text-3xl mb-3">🔫</div>
+                <h3 class="font-bold text-sm mb-1">Best Weapon Loadouts</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400">M416 + UMP meta combo for 2026 season.</p>
+            </div>
+            <div class="card-hover bg-white dark:bg-dark-700 rounded-2xl p-5 border border-gray-100 dark:border-gray-600 cursor-pointer" onclick="navigateTo('sensitivity')">
+                <div class="text-3xl mb-3">🎯</div>
+                <h3 class="font-bold text-sm mb-1">No Recoil Sensitivity</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Pro player settings for iPad, iPhone & Android.</p>
+            </div>
+            <div class="card-hover bg-white dark:bg-dark-700 rounded-2xl p-5 border border-gray-100 dark:border-gray-600 cursor-pointer" onclick="navigateTo('maps')">
+                <div class="text-3xl mb-3">🗺️</div>
+                <h3 class="font-bold text-sm mb-1">Erangel Hot Drops</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Best loot zones and rotation routes on Erangel.</p>
+            </div>
+            <div class="card-hover bg-white dark:bg-dark-700 rounded-2xl p-5 border border-gray-100 dark:border-gray-600 cursor-pointer" onclick="navigateTo('rank-tips')">
+                <div class="text-3xl mb-3">📈</div>
+                <h3 class="font-bold text-sm mb-1">Push to Ace Master</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Rank strategies from Diamond to Conqueror.</p>
+            </div>
+        </div>
+
+        <!-- Latest Codes Preview -->
+        <h2 class="text-xl font-bold mb-4">🎁 Latest Redeem Codes</h2>
+        <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-5 mb-4" id="home-codes-preview">
+            <!-- Filled by JS -->
+        </div>
+        <a href="#codes" onclick="navigateTo('codes')" class="inline-block text-bgmi-500 hover:text-bgmi-600 font-semibold text-sm transition-colors no-underline">View All Codes →</a>
+
+        <!-- Weapon Quick Look -->
+        <h2 class="text-xl font-bold mb-4 mt-8">⚡ Weapon Quick Look</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8" id="home-weapons">
+            <!-- Filled by JS -->
+        </div>
+
+        <!-- Recent Updates -->
+        <h2 class="text-xl font-bold mb-4 mt-8">📢 Recent Updates</h2>
+        <div class="space-y-3 mb-8">
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-4">
+                <span class="text-xs text-bgmi-500 font-semibold">June 28, 2026</span>
+                <h3 class="font-bold text-sm mt-1">BGMI 3.6 Patch Notes — New Frost Map & M416 Glacier Returns</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Royale Pass S28, new weapon balance changes: M762 recoil reduced, UMP damage slightly nerfed.</p>
+            </div>
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-4">
+                <span class="text-xs text-bgmi-500 font-semibold">June 15, 2026</span>
+                <h3 class="font-bold text-sm mt-1">C3S28 Ranked Season Begins — Conqueror Meta Overview</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">New tier rewards, M416 + Mini14 combo trending among top players for long-range control.</p>
+            </div>
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-4">
+                <span class="text-xs text-bgmi-500 font-semibold">June 1, 2026</span>
+                <h3 class="font-bold text-sm mt-1">Anti-Cheat Ban Wave — 50,000+ Accounts Suspended</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">BGMI dev team announces major crackdown on hackers. Report suspicious players via in-game system.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== REDEEM CODES PAGE ==================== -->
+    <section id="page-codes" class="page-section">
+        <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold">🎁 BGMI Redeem Codes 2026</h1>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Latest working BGMI redeem codes — updated daily. Tap to copy!</p>
+        </div>
+
+        <!-- Codes Table -->
+        <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 overflow-hidden mb-8">
+            <div class="table-wrap">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-gray-50 dark:bg-dark-600 text-left">
+                            <th class="px-4 py-3 font-semibold">Code</th>
+                            <th class="px-4 py-3 font-semibold">Reward</th>
+                            <th class="px-4 py-3 font-semibold">Expiry</th>
+                            <th class="px-4 py-3 font-semibold">Status</th>
+                            <th class="px-4 py-3 font-semibold">Copy</th>
+                        </tr>
+                    </thead>
+                    <tbody id="codes-table-body">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- How to Redeem — Step by Step -->
+        <h2 class="text-xl font-bold mb-4">📖 How to Redeem BGMI Codes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-5 text-center">
+                <div class="w-14 h-14 bg-bgmi-50 dark:bg-bgmi-900/30 rounded-full flex items-center justify-center text-2xl mx-auto mb-3">1️⃣</div>
+                <h3 class="font-bold text-sm mb-2">Visit Redemption Center</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Go to <strong>bgmi.krafton.com</strong> or open the official BGMI redemption website.</p>
+            </div>
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-5 text-center">
+                <div class="w-14 h-14 bg-bgmi-50 dark:bg-bgmi-900/30 rounded-full flex items-center justify-center text-2xl mx-auto mb-3">2️⃣</div>
+                <h3 class="font-bold text-sm mb-2">Enter Character ID & Code</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Paste your BGMI Character ID (find it in game settings) and enter the redeem code.</p>
+            </div>
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-5 text-center">
+                <div class="w-14 h-14 bg-bgmi-50 dark:bg-bgmi-900/30 rounded-full flex items-center justify-center text-2xl mx-auto mb-3">3️⃣</div>
+                <h3 class="font-bold text-sm mb-2">Verify & Collect</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Complete the captcha verification. Rewards will be sent to your in-game mail within 24 hours!</p>
+            </div>
+        </div>
+
+        <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-700 rounded-2xl p-4 text-sm text-yellow-800 dark:text-yellow-200">
+            <strong>⚠️ Note:</strong> Each code can only be redeemed once per account. Codes are case-sensitive. Some codes are region-locked to India only.
+        </div>
+    </section>
+
+    <!-- ==================== WEAPONS (GUNS) PAGE ==================== -->
+    <section id="page-guns" class="page-section">
+        <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold">🔫 Weapons & Loadouts Guide</h1>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Best attachments, damage stats, and recoil tips for every BGMI weapon.</p>
+        </div>
+
+        <!-- Gun Search -->
+        <div class="relative mb-4">
+            <input type="text" id="gun-search" placeholder="Search weapon name (e.g. M416, AWM, UMP45)..." oninput="filterGuns()"
+                   class="w-full pl-10 pr-4 py-3 bg-white dark:bg-dark-700 border border-gray-200 dark:border-gray-600 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-bgmi-500">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap gap-2 mb-6" id="gun-category-tabs">
+            <button onclick="filterGunsByCategory('all')" data-cat="all" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-bgmi-500 text-white transition-all">All</button>
+            <button onclick="filterGunsByCategory('AR')" data-cat="AR" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-gray-200 dark:bg-dark-600 text-gray-700 dark:text-gray-300 hover:bg-bgmi-100 dark:hover:bg-bgmi-900/30 transition-all">Assault Rifles</button>
+            <button onclick="filterGunsByCategory('Sniper')" data-cat="Sniper" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-gray-200 dark:bg-dark-600 text-gray-700 dark:text-gray-300 hover:bg-bgmi-100 dark:hover:bg-bgmi-900/30 transition-all">Snipers / DMR</button>
+            <button onclick="filterGunsByCategory('SMG')" data-cat="SMG" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-gray-200 dark:bg-dark-600 text-gray-700 dark:text-gray-300 hover:bg-bgmi-100 dark:hover:bg-bgmi-900/30 transition-all">SMGs</button>
+            <button onclick="filterGunsByCategory('Shotgun')" data-cat="Shotgun" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-gray-200 dark:bg-dark-600 text-gray-700 dark:text-gray-300 hover:bg-bgmi-100 dark:hover:bg-bgmi-900/30 transition-all">Shotguns</button>
+            <button onclick="filterGunsByCategory('Pistol')" data-cat="Pistol" class="cat-tab px-4 py-2 rounded-full text-xs font-semibold bg-gray-200 dark:bg-dark-600 text-gray-700 dark:text-gray-300 hover:bg-bgmi-100 dark:hover:bg-bgmi-900/30 transition-all">Pistols</button>
+        </div>
+
+        <!-- Guns Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="guns-grid">
+            <!-- Filled by JS -->
+        </div>
+    </section>
+
+    <!-- ==================== SENSITIVITY PAGE ==================== -->
+    <section id="page-sensitivity" class="page-section">
+        <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold">🎯 Sensitivity Settings</h1>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Pro sensitivity presets for all devices — zero recoil, laser aim.</p>
+        </div>
+
+        <!-- Device & Preset Tabs -->
+        <div class="flex flex-wrap gap-2 mb-4">
+            <span class="text-sm font-semibold text-gray-500 dark:text-gray-400 self-center mr-2">Device:</span>
+            <button onclick="switchSensDevice('iPad')" data-dev="iPad" class="sens-dev-btn px-4 py-2 rounded-full text-xs font-semibold bg-bgmi-500 text-white transition-all">iPad Pro</button>
+            <button onclick="switchSensDevice('iPhone')" data-dev="iPhone" class="sens-dev-btn px-4 py-2 rounded-full text-xs font-semibold bg-gray-200 dark:bg-dark-600 text-gray-700 dark:text-gray-300 transition-all">iPhone</button>
+            <button onclick="switchSensDevice('AndroidL')" data-dev="AndroidL" class="sens-dev-btn px-4 py-2 rounded-full text-xs font-semibold bg-gray-200 dark:bg-dark-600 text-gray-700 dark:text-gray-300 transition-all">Android (Large)</button>
+            <button onclick="switchSensDevice('AndroidS')" data-dev="AndroidS" class="sens-dev-btn px-4 py-2 rounded-full text-xs font-semibold bg-gray-200 dark:bg-dark-600 text-gray-700 dark:text-gray-300 transition-all">Android (Small)</button>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-6">
+            <span class="text-sm font-semibold text-gray-500 dark:text-gray-400 self-center mr-2">Preset:</span>
+            <button onclick="switchSensPreset('beginner')" data-preset="beginner" class="sens-preset-btn px-4 py-2 rounded-full text-xs font-semibold bg-green-500 text-white transition-all">Beginner</button>
+            <button onclick="switchSensPreset('pro1')" data-preset="pro1" class="sens-preset-btn px-4 py-2 rounded-full text-xs font-semibold bg-gray-200 dark:bg-dark-600 text-gray-700 dark:text-gray-300 transition-all">Pro (Aggressive)</button>
+            <button onclick="switchSensPreset('pro2')" data-preset="pro2" class="sens-preset-btn px-4 py-2 rounded-full text-xs font-semibold bg-gray-200 dark:bg-dark-600 text-gray-700 dark:text-gray-300 transition-all">Pro (Control)</button>
+        </div>
+
+        <!-- Sensitivity Tables -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" id="sens-tables">
+            <!-- Filled by JS -->
+        </div>
+
+        <div class="bg-bgmi-50 dark:bg-bgmi-900/20 border border-bgmi-100 dark:border-bgmi-800 rounded-2xl p-5 mt-6 text-sm">
+            <strong>💡 Pro Tip:</strong> Turn on <strong>Gyroscope: Always On</strong> for the best recoil control. Start with low gyro sensitivity and increase gradually. Practice in training mode for 15-20 minutes daily.
+        </div>
+    </section>
+
+    <!-- ==================== MAPS PAGE ==================== -->
+    <section id="page-maps" class="page-section">
+        <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold">🗺️ Map Strategies & Hot Drops</h1>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Best landing spots, loot zones, and rotation routes for every map.</p>
+        </div>
+
+        <!-- Map Tabs -->
+        <div class="flex flex-wrap gap-2 mb-6">
+            <button onclick="switchMap('erangel')" data-map="erangel" class="map-tab px-5 py-2.5 rounded-full text-sm font-bold bg-bgmi-500 text-white transition-all">Erangel</button>
+            <button onclick="switchMap('miramar')" data-map="miramar" class="map-tab px-5 py-2.5 rounded-full text-sm font-bold bg-gray-200 dark:bg-dark-600 text-gray-700 dark:text-gray-300 transition-all">Miramar</button>
+            <button onclick="switchMap('sanhok')" data-map="sanhok" class="map-tab px-5 py-2.5 rounded-full text-sm font-bold bg-gray-200 dark:bg-dark-600 text-gray-700 dark:text-gray-300 transition-all">Sanhok</button>
+            <button onclick="switchMap('livik')" data-map="livik" class="map-tab px-5 py-2.5 rounded-full text-sm font-bold bg-gray-200 dark:bg-dark-600 text-gray-700 dark:text-gray-300 transition-all">Livik</button>
+        </div>
+
+        <!-- Map Content -->
+        <div id="map-content">
+            <!-- Filled by JS -->
+        </div>
+    </section>
+
+    <!-- ==================== RANK TIPS PAGE ==================== -->
+    <section id="page-rank-tips" class="page-section">
+        <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold">📈 Rank Push Guide</h1>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">From Bronze to Conqueror — proven strategies for every rank tier.</p>
+        </div>
+
+        <div class="space-y-5">
+            <!-- Bronze to Platinum -->
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-5">
+                <span class="text-xs bg-bronze-500 bg-amber-100 text-amber-800 px-3 py-1 rounded-full font-semibold">Bronze → Platinum</span>
+                <h2 class="text-lg font-bold mt-3 mb-2">Low Rank Rush Strategy</h2>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                    <li>✅ <strong>Hot drop every game</strong> — low rank lobbies have bots; kill points matter more than survival.</li>
+                    <li>✅ <strong>Play aggressive</strong> — push every fight. You need high KD to climb fast.</li>
+                    <li>✅ <strong>Solo vs Squad</strong> — play solo vs squads for maximum kill points. Bots are easy to wipe.</li>
+                    <li>✅ <strong>Weapon combo:</strong> M416 (6x → 3x) + AKM close range. No need for sniper in low rank.</li>
+                </ul>
+            </div>
+
+            <!-- Diamond to Crown -->
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-5">
+                <span class="text-xs bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-semibold">Diamond → Crown</span>
+                <h2 class="text-lg font-bold mt-3 mb-2">Mid Rank — Balance Kills & Survival</h2>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                    <li>✅ <strong>Drop mid-tier</strong> — not too hot, not too cold. Get loot then rotate toward gunshots.</li>
+                    <li>✅ <strong>Edge play</strong> — land at the edge of the zone, move along the blue zone. Avoid center fights.</li>
+                    <li>✅ <strong>Vehicle is key</strong> — always secure a vehicle for rotation. UAZ or Dacia preferred.</li>
+                    <li>✅ <strong>Weapon combo:</strong> M416 (6x spray) + Mini14 or SLR for long-range poke.</li>
+                </ul>
+            </div>
+
+            <!-- Ace to Conqueror -->
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-5">
+                <span class="text-xs bg-purple-100 text-purple-800 px-3 py-1 rounded-full font-semibold">Ace → Conqueror</span>
+                <h2 class="text-lg font-bold mt-3 mb-2">High Rank — Play Smart, Not Hard</h2>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                    <li>✅ <strong>Survival first</strong> — prioritize placement over kills. Top 10 = positive points even with 1 kill.</li>
+                    <li>✅ <strong>Play with a squad</strong> — coordinated teams dominate. Use voice comms (Discord).</li>
+                    <li>✅ <strong>Gatekeep the zone</strong> — hold edge of circle, gatekeep rotating teams for free kills.</li>
+                    <li>✅ <strong>Weapon combo:</strong> M416 (6x) + AWM/M24. Long-range dominance wins games.</li>
+                </ul>
+            </div>
+
+            <!-- Solo vs Duo Tactics -->
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-5">
+                <h2 class="text-lg font-bold mb-2">🦅 Solo & Duo Tips</h2>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                    <li>✅ <strong>Rat spots matter</strong> — learn hidden spots on each map. Third-party fights when safe.</li>
+                    <li>✅ <strong>Sound whore</strong> — use high-quality headphones. Footstep audio is your best radar.</li>
+                    <li>✅ <strong>Carry smokes</strong> — 4-6 smoke grenades for cover and revive. Essential in solo/duo.</li>
+                    <li>✅ <strong>Don't thirst</strong> — finish only when safe. Thirsting exposes you to the teammate.</li>
+                </ul>
+            </div>
+
+            <!-- Final Circle -->
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-5">
+                <h2 class="text-lg font-bold mb-2">🎯 Final Circle Tactics</h2>
+                <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                    <li>✅ <strong>Center compound</strong> — hold a building in zone center. Let enemies fight outside.</li>
+                    <li>✅ <strong>Prone meta</strong> — in open final circles, go prone. Use grass for cover. QBU/Mini14 DMR shines.</li>
+                    <li>✅ <strong>Grenade spam</strong> — save 3+ grenades for final circle. Flush out campers behind rocks.</li>
+                    <li>✅ <strong>Heal-off</strong> — if zone closes on you, spam first aid kits. You can out-heal zone damage in final circles.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BUG FIXES PAGE ==================== -->
+    <section id="page-bug-fixes" class="page-section">
+        <div class="mb-6">
+            <h1 class="text-2xl sm:text-3xl font-extrabold">🔧 Common Bugs & Fixes</h1>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">Troubleshooting for common BGMI issues — lag, crashes, login failures.</p>
+        </div>
+
+        <div class="space-y-3" id="bug-fixes-list">
+            <!-- Bug #1 -->
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 overflow-hidden">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 dark:hover:bg-dark-600 transition-colors">
+                    <div>
+                        <span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-semibold mr-2">FPS</span>
+                        <span class="font-bold text-sm">Game Lag / Frame Drop After Update</span>
+                    </div>
+                    <span class="accordion-arrow text-gray-400 transition-transform">▾</span>
+                </button>
+                <div class="accordion-content px-5">
+                    <div class="pb-5 text-sm text-gray-600 dark:text-gray-300 space-y-2">
+                        <p><strong>Cause:</strong> New update adds graphical load. Cache files may be corrupted.</p>
+                        <p><strong>Fix:</strong></p>
+                        <ol class="list-decimal ml-4 space-y-1">
+                            <li>Go to Settings → Graphics → Set to <strong>Smooth + Extreme</strong> (or Medium FPS on low-end devices).</li>
+                            <li>Clear BGMI cache: Phone Settings → Apps → BGMI → Clear Cache.</li>
+                            <li>Restart your device before playing.</li>
+                            <li>Disable "Auto-adjust graphics" in BGMI settings.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bug #2 -->
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 overflow-hidden">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 dark:hover:bg-dark-600 transition-colors">
+                    <div>
+                        <span class="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full font-semibold mr-2">LOGIN</span>
+                        <span class="font-bold text-sm">Login Failed / "Authorization Error" Message</span>
+                    </div>
+                    <span class="accordion-arrow text-gray-400 transition-transform">▾</span>
+                </button>
+                <div class="accordion-content px-5">
+                    <div class="pb-5 text-sm text-gray-600 dark:text-gray-300 space-y-2">
+                        <p><strong>Cause:</strong> Server overload during peak hours, or account region mismatch.</p>
+                        <p><strong>Fix:</strong></p>
+                        <ol class="list-decimal ml-4 space-y-1">
+                            <li>Switch network: Try Wi-Fi if on mobile data, or vice versa.</li>
+                            <li>Use a <strong>VPN with India server</strong> if playing from outside India.</li>
+                            <li>Clear BGMI app data and re-login with your linked account (Google/Facebook/Twitter).</li>
+                            <li>Check <strong>bgmi.krafton.com</strong> for server maintenance announcements.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bug #3 -->
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 overflow-hidden">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 dark:hover:bg-dark-600 transition-colors">
+                    <div>
+                        <span class="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full font-semibold mr-2">UC</span>
+                        <span class="font-bold text-sm">UC Purchase Failed / Payment Deducted But No UC</span>
+                    </div>
+                    <span class="accordion-arrow text-gray-400 transition-transform">▾</span>
+                </button>
+                <div class="accordion-content px-5">
+                    <div class="pb-5 text-sm text-gray-600 dark:text-gray-300 space-y-2">
+                        <p><strong>Cause:</strong> Payment gateway timeout or Google Play / App Store glitch.</p>
+                        <p><strong>Fix:</strong></p>
+                        <ol class="list-decimal ml-4 space-y-1">
+                            <li>Wait 24 hours — most missing UC is auto-credited within this window.</li>
+                            <li>Go to BGMI → Settings → Customer Service → Submit a ticket with transaction ID.</li>
+                            <li>Contact Google Play / Apple Support with your purchase receipt.</li>
+                            <li>Never buy UC from third-party websites — they may steal your account.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bug #4 -->
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 overflow-hidden">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 dark:hover:bg-dark-600 transition-colors">
+                    <div>
+                        <span class="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-semibold mr-2">CRASH</span>
+                        <span class="font-bold text-sm">App Crashes / Black Screen on Launch</span>
+                    </div>
+                    <span class="accordion-arrow text-gray-400 transition-transform">▾</span>
+                </button>
+                <div class="accordion-content px-5">
+                    <div class="pb-5 text-sm text-gray-600 dark:text-gray-300 space-y-2">
+                        <p><strong>Cause:</strong> Outdated GPU drivers, insufficient RAM, or corrupted game files.</p>
+                        <p><strong>Fix:</strong></p>
+                        <ol class="list-decimal ml-4 space-y-1">
+                            <li>Restart device to free up RAM.</li>
+                            <li>Update GPU drivers (Android: check system update; iOS: update to latest iOS).</li>
+                            <li>Reinstall BGMI — uninstall completely, restart device, then fresh install from Play Store / App Store.</li>
+                            <li>For Android: Enable "Force 4x MSAA" in Developer Options (may help on some devices).</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bug #5 -->
+            <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 overflow-hidden">
+                <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 dark:hover:bg-dark-600 transition-colors">
+                    <div>
+                        <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-semibold mr-2">AUDIO</span>
+                        <span class="font-bold text-sm">No Footstep Sound / Audio Delay</span>
+                    </div>
+                    <span class="accordion-arrow text-gray-400 transition-transform">▾</span>
+                </button>
+                <div class="accordion-content px-5">
+                    <div class="pb-5 text-sm text-gray-600 dark:text-gray-300 space-y-2">
+                        <p><strong>Cause:</strong> Bluetooth audio latency or audio settings misconfigured.</p>
+                        <p><strong>Fix:</strong></p>
+                        <ol class="list-decimal ml-4 space-y-1">
+                            <li>Avoid Bluetooth earphones — use wired headphones for zero latency.</li>
+                            <li>BGMI Settings → Audio → Set to <strong>Ultra High</strong> quality.</li>
+                            <li>Disable "Mono Audio" in your device accessibility settings.</li>
+                            <li>If using Bluetooth, enable "Low Latency" mode in BGMI audio settings.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ============================================================ -->
+<!-- FOOTER                                                         -->
+<!-- ============================================================ -->
+<footer class="bg-white dark:bg-dark-700 border-t border-gray-200 dark:border-gray-600 mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-center md:text-left">
+                <p class="font-extrabold text-bgmi-500 text-lg">🎮 BGMI Guide</p>
+                <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">Unofficial fan guide — not affiliated with KRAFTON.</p>
+                <p class="text-xs text-gray-400 dark:text-gray-500">© 2026 BGMI Guide. All rights reserved.</p>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex items-center gap-4">
+                <a href="https://tiktok.com" target="_blank" rel="noopener" class="w-10 h-10 bg-gray-100 dark:bg-dark-600 rounded-full flex items-center justify-center text-lg hover:bg-bgmi-50 dark:hover:bg-bgmi-900/30 transition-colors no-underline" title="TikTok">🎵</a>
+                <a href="https://youtube.com" target="_blank" rel="noopener" class="w-10 h-10 bg-gray-100 dark:bg-dark-600 rounded-full flex items-center justify-center text-lg hover:bg-bgmi-50 dark:hover:bg-bgmi-900/30 transition-colors no-underline" title="YouTube">▶️</a>
+                <a href="https://facebook.com" target="_blank" rel="noopener" class="w-10 h-10 bg-gray-100 dark:bg-dark-600 rounded-full flex items-center justify-center text-lg hover:bg-bgmi-50 dark:hover:bg-bgmi-900/30 transition-colors no-underline" title="Facebook">📘</a>
+            </div>
+        </div>
+        <p class="text-center text-xs text-gray-300 dark:text-gray-600 mt-4">
+            Last updated: July 2026 · BGMI Version 3.6
+        </p>
+    </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast" class="toast-popup"></div>
+
+<!-- ============================================================ -->
+<!-- JAVASCRIPT — All logic below                                  -->
+<!-- ============================================================ -->
+<script>
+/* =================================================================
+ * DATA STORE — Update codes, guns, sensitivities, maps here
+ * ================================================================ */
+
+// ---------- Redeem Codes Data ----------
+// To update: add/remove entries. Set expiry date; expired codes auto-detect.
+const redeemCodes = [
+    { code: 'BGMI36FREE',  reward: 'Permanent Weapon Skin (M416)',   expiry: '2026-08-15', isActive: true },
+    { code: 'UC200GIFT',   reward: '200 UC Voucher',                 expiry: '2026-08-01', isActive: true },
+    { code: 'CRATE10BGMI', reward: '10x Classic Crate Coupons',      expiry: '2026-07-31', isActive: true },
+    { code: 'SEASON28WIN', reward: 'Royale Pass Points (100 RP)',    expiry: '2026-09-01', isActive: true },
+    { code: 'GLACIER2026', reward: 'Exclusive Glacier Backpack Skin',expiry: '2026-07-20', isActive: true },
+    { code: 'SUMMERFUN',   reward: 'Summer T-Shirt (Limited)',       expiry: '2026-07-10', isActive: false },
+    { code: 'BGMI3POINT5', reward: '500 Silver Fragments',           expiry: '2026-06-15', isActive: false },
+    { code: 'NY2026CODE',  reward: 'New Year Fireworks Grenade Skin',expiry: '2026-01-15', isActive: false },
+];
+
+// ---------- Weapons Data ----------
+// To add a weapon: insert a new object following the same structure.
+const weapons = [
+    // Assault Rifles
+    { name:'M416', category:'AR', img:'🔫', damage:{body:41,head:82,limbs:29}, fireRate:'750 RPM', recoil:'Low', tip:'Best 6x spray AR. Use: Compensator + Vertical Grip + Tactical Stock + 6x→3x scope. Ideal for mid-long range sprays.', attachments:'Compensator, Vertical Grip, Tactical Stock, Ext. Quickdraw Mag, 6x Scope' },
+    { name:'AKM', category:'AR', img:'💥', damage:{body:47,head:94,limbs:35}, fireRate:'600 RPM', recoil:'High', tip:'Highest damage AR. Use: Compensator (must) + 2x scope. Tap-fire at long range. Dominates close quarters.', attachments:'Compensator, Ext. Quickdraw Mag, Red Dot / 2x Scope' },
+    { name:'SCAR-L', category:'AR', img:'🎯', damage:{body:41,head:82,limbs:29}, fireRate:'690 RPM', recoil:'Very Low', tip:'Easiest AR for beginners. Low recoil, decent damage. Great for learning spray control before upgrading to M416.', attachments:'Compensator, Vertical Grip, Ext. Quickdraw Mag, 3x / 4x Scope' },
+    { name:'M762', category:'AR', img:'⚡', damage:{body:44,head:88,limbs:33}, fireRate:'690 RPM', recoil:'High', tip:'Beast AR after buff. Use: Compensator + Half Grip + Ext. Quickdraw. Best paired with a DMR for versatility.', attachments:'Compensator, Half Grip, Ext. Quickdraw Mag, Red Dot / 3x Scope' },
+    { name:'Groza', category:'AR', img:'👑', damage:{body:47,head:94,limbs:35}, fireRate:'750 RPM', recoil:'Medium', tip:'Airdrop-only king. Use with Suppressor (no compensator slot). Best close-mid range AR. Pair with bolt-action sniper.', attachments:'Suppressor, Ext. Quickdraw Mag, Red Dot / 2x Scope' },
+    { name:'AUG A3', category:'AR', img:'🦾', damage:{body:41,head:82,limbs:29}, fireRate:'720 RPM', recoil:'Low', tip:'Airdrop M416 upgrade. Built-in lower recoil. Great for mid-range sprays. Pair with DMR.', attachments:'Compensator, Ext. Quickdraw Mag, 4x / 6x Scope' },
+    // Snipers / DMR
+    { name:'AWM', category:'Sniper', img:'🔮', damage:{body:105,head:315,limbs:89}, fireRate:'Bolt', recoil:'Very High', tip:'One-shot Level 3 helmet! Airdrop only. Use: Suppressor + Extended Mag + 8x Scope. Save ammo — only 20 rounds.', attachments:'Suppressor, Extended Sniper Mag, Cheek Pad, 8x Scope' },
+    { name:'M24', category:'Sniper', img:'🔭', damage:{body:75,head:225,limbs:63}, fireRate:'Bolt', recoil:'High', tip:'Best world-spawn bolt action. Use: Suppressor + Extended Mag + Cheek Pad + 8x. Aim for headshots only.', attachments:'Suppressor, Extended Sniper Mag, Cheek Pad, 8x Scope' },
+    { name:'Kar98k', category:'Sniper', img:'🎪', damage:{body:72,head:216,limbs:61}, fireRate:'Bolt', recoil:'High', tip:'Classic sniper. Faster bolt cycle than M24. Great for aggressive sniping. Use: Bullet Loops for faster reload.', attachments:'Suppressor, Bullet Loops / Cheek Pad, 6x / 8x Scope' },
+    { name:'Mini14', category:'Sniper', img:'🏹', damage:{body:44,head:100,limbs:33}, fireRate:'Semi', recoil:'Medium', tip:'Meta DMR for ranked. Fast bullet velocity, low recoil. Spam-friendly. Pair with M416 for endgame.', attachments:'Compensator, Extended Mag, 6x / 8x Scope' },
+    { name:'SKS', category:'Sniper', img:'🎸', damage:{body:53,head:120,limbs:40}, fireRate:'Semi', recoil:'High', tip:'High damage DMR — needs grip. Use: Compensator + Light Grip + Extended Mag + 6x. Tap slowly for accuracy.', attachments:'Compensator, Light Grip, Extended Mag, Cheek Pad, 6x Scope' },
+    { name:'MK14 EBR', category:'Sniper', img:'🔥', damage:{body:61,head:140,limbs:46}, fireRate:'Auto', recoil:'Very High', tip:'Airdrop monster. Full-auto DMR! Use prone to reduce recoil. Extended Mag is essential for full-auto mode.', attachments:'Compensator, Extended Mag, Cheek Pad, 6x / 8x Scope' },
+    // SMGs
+    { name:'UMP45', category:'SMG', img:'🛡️', damage:{body:39,head:70,limbs:29}, fireRate:'670 RPM', recoil:'Very Low', tip:'Meta SMG. Laser beam accuracy! Use: Compensator + Half Grip + Ext. Quickdraw + 3x. Great for mid-range too.', attachments:'Compensator, Half Grip, Ext. Quickdraw Mag, Red Dot / 3x Scope' },
+    { name:'Vector', category:'SMG', img:'⚔️', damage:{body:31,head:55,limbs:23}, fireRate:'1100 RPM', recoil:'Medium', tip:'Fastest TTK in game! Must use: Extended Mag (19→33 rounds). Close range only. Pair with DMR for long range.', attachments:'Compensator, Vertical Grip, Ext. Quickdraw Mag (essential), Tactical Stock, Red Dot' },
+    { name:'UZI', category:'SMG', img:'💨', damage:{body:26,head:46,limbs:19}, fireRate:'1250 RPM', recoil:'Low', tip:'Fastest fire rate. Hip-fire monster! Use: Suppressor + Ext. Quickdraw + Stock. Never ADS at close range with UZI.', attachments:'Suppressor, Ext. Quickdraw Mag, Micro UZI Stock, Red Dot' },
+    { name:'PP-19 Bizon', category:'SMG', img:'🦬', damage:{body:35,head:63,limbs:26}, fireRate:'750 RPM', recoil:'Very Low', tip:'53-round magazine — no extended mag needed! Great for squad wipes. Beginner-friendly SMG.', attachments:'Suppressor, Red Dot / 2x Scope (no mag attachment needed)' },
+    // Shotguns
+    { name:'S12K', category:'Shotgun', img:'💣', damage:{body:22x9,head:44x9,limbs:16x9}, fireRate:'Semi', recoil:'High', tip:'Semi-auto room clearer. Use: Suppressor + Ext. Mag + 2x. Great for early game hot drops.', attachments:'Suppressor, Extended Mag, Red Dot / 2x Scope' },
+    { name:'DBS', category:'Shotgun', img:'🐉', damage:{body:26x9,head:52x9,limbs:19x9}, fireRate:'Burst', recoil:'Very High', tip:'Airdrop double-barrel beast. Two quick shots. Devastating in buildings. Pair with AR for medium range.', attachments:'Red Dot / Holographic Sight only' },
+    // Pistols
+    { name:'P18C', category:'Pistol', img:'🐝', damage:{body:19,head:34,limbs:14}, fireRate:'Auto', recoil:'Medium', tip:'Only full-auto pistol. Great for early game. Use: Suppressor + Ext. Mag + Red Dot. Mini-UZI substitute.', attachments:'Suppressor, Extended Mag, Red Dot' },
+    { name:'Deagle', category:'Pistol', img:'🦅', damage:{body:55,head:110,limbs:41}, fireRate:'Semi', recoil:'Very High', tip:'Highest pistol damage — 2-shot headshot KO! Airdrop pistol. Use with Red Dot. Great sidearm for snipers.', attachments:'Suppressor, Red Dot Scope' },
+];
+
+// ---------- Sensitivity Data ----------
+const sensitivityData = {
+    iPad: {
+        beginner: {
+            camera:   { third:120, first:100, redDot:55,  twoX:40, fourX:25, sixX:15, eightX:10 },
+            gyro:     { third:300, first:300, redDot:300, twoX:300, fourX:280, sixX:200, eightX:100 },
+            ads:      { third:100, first:100, redDot:50,  twoX:40, fourX:25, sixX:15, eightX:10 }
+        },
+        pro1: {
+            camera:   { third:140, first:120, redDot:65,  twoX:50, fourX:32, sixX:20, eightX:14 },
+            gyro:     { third:400, first:400, redDot:380, twoX:360, fourX:340, sixX:280, eightX:160 },
+            ads:      { third:110, first:110, redDot:60,  twoX:50, fourX:35, sixX:20, eightX:14 }
+        },
+        pro2: {
+            camera:   { third:125, first:105, redDot:58,  twoX:44, fourX:28, sixX:17, eightX:12 },
+            gyro:     { third:350, first:350, redDot:340, twoX:330, fourX:300, sixX:240, eightX:130 },
+            ads:      { third:105, first:105, redDot:55,  twoX:45, fourX:30, sixX:18, eightX:12 }
+        }
+    },
+    iPhone: {
+        beginner: {
+            camera:   { third:100, first:85,  redDot:45,  twoX:32, fourX:20, sixX:12, eightX:8 },
+            gyro:     { third:300, first:300, redDot:300, twoX:300, fourX:260, sixX:180, eightX:80 },
+            ads:      { third:85,  first:85,  redDot:42,  twoX:30, fourX:18, sixX:10, eightX:7 }
+        },
+        pro1: {
+            camera:   { third:120, first:100, redDot:55,  twoX:42, fourX:28, sixX:18, eightX:12 },
+            gyro:     { third:400, first:400, redDot:380, twoX:360, fourX:320, sixX:260, eightX:140 },
+            ads:      { third:95,  first:95,  redDot:50,  twoX:38, fourX:25, sixX:15, eightX:10 }
+        },
+        pro2: {
+            camera:   { third:105, first:90,  redDot:48,  twoX:35, fourX:22, sixX:14, eightX:9 },
+            gyro:     { third:350, first:350, redDot:340, twoX:330, fourX:290, sixX:220, eightX:110 },
+            ads:      { third:88,  first:88,  redDot:44,  twoX:33, fourX:20, sixX:12, eightX:8 }
+        }
+    },
+    AndroidL: {
+        beginner: { camera:{ third:115, first:95, redDot:52, twoX:38, fourX:23, sixX:14, eightX:9 }, gyro:{ third:300, first:300, redDot:300, twoX:300, fourX:270, sixX:190, eightX:90 }, ads:{ third:95, first:95, redDot:48, twoX:35, fourX:22, sixX:12, eightX:8 } },
+        pro1:     { camera:{ third:135, first:115, redDot:62, twoX:48, fourX:30, sixX:19, eightX:13 }, gyro:{ third:400, first:400, redDot:380, twoX:360, fourX:330, sixX:270, eightX:150 }, ads:{ third:105, first:105, redDot:55, twoX:42, fourX:28, sixX:18, eightX:12 } },
+        pro2:     { camera:{ third:120, first:100, redDot:55, twoX:41, fourX:26, sixX:16, eightX:10 }, gyro:{ third:350, first:350, redDot:340, twoX:330, fourX:295, sixX:230, eightX:120 }, ads:{ third:100, first:100, redDot:50, twoX:39, fourX:24, sixX:15, eightX:10 } }
+    },
+    AndroidS: {
+        beginner: { camera:{ third:90, first:75, redDot:40, twoX:28, fourX:16, sixX:10, eightX:6 }, gyro:{ third:300, first:300, redDot:300, twoX:300, fourX:240, sixX:160, eightX:70 }, ads:{ third:75, first:75, redDot:38, twoX:26, fourX:15, sixX:9, eightX:6 } },
+        pro1:     { camera:{ third:110, first:90, redDot:50, twoX:38, fourX:24, sixX:15, eightX:10 }, gyro:{ third:400, first:400, redDot:380, twoX:360, fourX:300, sixX:240, eightX:130 }, ads:{ third:90, first:90, redDot:45, twoX:34, fourX:22, sixX:14, eightX:9 } },
+        pro2:     { camera:{ third:95, first:80, redDot:43, twoX:31, fourX:18, sixX:12, eightX:7 }, gyro:{ third:350, first:350, redDot:340, twoX:330, fourX:270, sixX:200, eightX:100 }, ads:{ third:80, first:80, redDot:40, twoX:29, fourX:18, sixX:11, eightX:7 } }
+    }
+};
+
+// ---------- Maps Data ----------
+const mapsData = {
+    erangel: {
+        name: 'Erangel', size:'8×8 km', description:'The classic. Balanced terrain with open fields, towns, and military base. Best for all playstyles.',
+        zones: [
+            { name:'Pochinki', type:'hot', desc:'Center-map hot drop. Dense urban combat, rich loot. Survive and you control the zone.' },
+            { name:'Military Base', type:'hot', desc:'Southern island. High-tier loot, intense early fights. Secure a vehicle for bridge rotation.' },
+            { name:'Georgopol', type:'loot', desc:'Split into containers + city. Containers have fast loot. Watch for snipers from hills.' },
+            { name:'School / Apartments', type:'hot', desc:'Classic hot drop. Rooftop fights — land on roof first! Apartments for safer looting.' },
+            { name:'Mylta Power', type:'loot', desc:'Industrial zone. Good for passive looting. Multiple buildings, plenty of cover.' },
+            { name:'Bridge Camps', type:'camp', desc:'Gatekeep Military Base rotations. Set up at bridge mid or end. Carry 6x scope for long picks.' },
+            { name:'Stalber Hill', type:'camp', desc:'High ground near center. Perfect for DMR/sniper camping the final circles. Hard to push uphill.' },
+            { name:'Rozhok Hill', type:'camp', desc:'Overlooks Rozhok and School. Excellent for third-partying fights in the valley below.' },
+        ]
+    },
+    miramar: {
+        name:'Miramar', size:'8×8 km', description:'Desert map — sniper heaven. Open sightlines, minimal cover. Long-range weapons dominate.',
+        zones: [
+            { name:'Hacienda del Patron', type:'hot', desc:'Center map hot drop. Highest-tier loot but intense fights. Land on roof for advantage.' },
+            { name:'Pecado', type:'hot', desc:'Boxing arena + casino. 80% of lobby drops here. Arena rooftop is the power position.' },
+            { name:'Los Leones', type:'loot', desc:'Largest city. Plentiful loot spread across buildings. Use rooftops for sniper advantage.' },
+            { name:'El Pozo', type:'loot', desc:'Large industrial city. Good rotation spot. Arena in center for additional loot.' },
+            { name:'Monte Nuevo', type:'camp', desc:'Hillside town with excellent high-ground camping spots. Overlooks valley rotations.' },
+            { name:'Power Grid', type:'camp', desc:'Southern compound. Isolated, good for passive play. Hold the main building rooftop.' },
+        ]
+    },
+    sanhok: {
+        name:'Sanhok', size:'4×4 km', description:'Small jungle map — fast-paced CQB. Dense forest cover, lots of third-partying. SMGs & shotguns shine.',
+        zones: [
+            { name:'Bootcamp', type:'hot', desc:'The hottest drop in BGMI. Center building has the best loot. Land fast, fight immediately.' },
+            { name:'Paradise Resort', type:'hot', desc:'Rich loot, interconnected rooms. Listen for footsteps. Shotgun + SMG combo ideal.' },
+            { name:'Pai Nan', type:'loot', desc:'Water town with good loot and cover. Crossbow spawns here. Easy rotation to zone center.' },
+            { name:'Ruins', type:'camp', desc:'Underground temple. Great for ratting. Multiple exits for quick escapes. Hard to clear.' },
+            { name:'Camp Alpha / Bravo / Charlie', type:'loot', desc:'Military camps with consistent loot. Good for passive players. Rotate early to zone.' },
+        ]
+    },
+    livik: {
+        name:'Livik', size:'2×2 km', description:'Fastest map — 15 min matches. Compact design. 4 weapons only loadout meta. Perfect for rank rush.',
+        zones: [
+            { name:'Midstein', type:'hot', desc:'Center-map city. Best loot on Livik. Intense building-to-building fights. UMP king here.' },
+            { name:'Power Plant', type:'hot', desc:'Elevated industrial zone. Good vantage points. Watch for snipers from Iceborg direction.' },
+            { name:'Iceborg', type:'loot', desc:'Northern snow town. Unique terrain. Decent loot, fewer early fights.' },
+            { name:'Gronhus', type:'camp', desc:'Elevated houses. Excellent for camping mid-game. View over the valley.' },
+        ]
+    }
+};
+
+
+/* =================================================================
+ * APP STATE
+ * ================================================================ */
+let currentPage = 'home';
+let currentSlide = 0;
+let carouselTimer = null;
+let currentSensDevice = 'iPad';
+let currentSensPreset = 'beginner';
+let currentMap = 'erangel';
+let currentGunCategory = 'all';
+let currentGunSearch = '';
+
+
+/* =================================================================
+ * ROUTER — Hash-based navigation
+ * ================================================================ */
+function navigateTo(page) {
+    window.location.hash = page;
+}
+
+function handleRoute() {
+    const hash = window.location.hash.replace('#', '') || 'home';
+    currentPage = hash;
+
+    // Hide all sections
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    // Show target
+    const target = document.getElementById('page-' + hash);
+    if (target) target.classList.add('active');
+
+    // Update nav highlights
+    document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
+        link.classList.toggle('!text-bgmi-500', link.dataset.page === hash);
+        link.classList.toggle('!bg-bgmi-50', link.dataset.page === hash);
+        link.classList.toggle('dark:!bg-bgmi-900/20', link.dataset.page === hash);
+    });
+
+    // Page-specific init
+    if (hash === 'home') { renderHomeCodes(); renderHomeWeapons(); startCarousel(); }
+    else { stopCarousel(); }
+    if (hash === 'codes') renderCodesTable();
+    if (hash === 'guns') renderGunsGrid();
+    if (hash === 'sensitivity') renderSensTables();
+    if (hash === 'maps') renderMapContent();
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    closeMobileMenu();
+}
+
+window.addEventListener('hashchange', handleRoute);
+window.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+    handleRoute();
+});
+
+
+/* =================================================================
+ * THEME — Dark / Light mode
+ * ================================================================ */
+function initTheme() {
+    const saved = localStorage.getItem('bgmi-theme');
+    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+    }
+}
+
+function toggleTheme() {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('bgmi-theme', isDark ? 'dark' : 'light');
+}
+
+
+/* =================================================================
+ * MOBILE MENU
+ * ================================================================ */
+function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const btn = document.getElementById('hamburger-btn');
+    menu.classList.toggle('hidden');
+    btn.classList.toggle('open');
+}
+function closeMobileMenu() {
+    document.getElementById('mobile-menu').classList.add('hidden');
+    document.getElementById('hamburger-btn').classList.remove('open');
+}
+
+
+/* =================================================================
+ * SEARCH — Global search across all pages
+ * ================================================================ */
+function handleSearch() {
+    const q = document.getElementById('global-search').value.toLowerCase().trim();
+    const resultsDiv = document.getElementById('search-results');
+    if (q.length < 2) { resultsDiv.classList.add('hidden'); return; }
+
+    const results = [];
+    // Search weapons
+    weapons.forEach(w => { if (w.name.toLowerCase().includes(q) || w.category.toLowerCase().includes(q)) results.push({ title: w.name + ' (' + w.category + ')', page:'guns', desc:w.tip.substring(0,80)+'...' }); });
+    // Search codes
+    redeemCodes.forEach(c => { if (c.code.toLowerCase().includes(q) || c.reward.toLowerCase().includes(q)) results.push({ title:'Code: ' + c.code, page:'codes', desc:'Reward: ' + c.reward }); });
+    // Search maps
+    Object.values(mapsData).forEach(m => { m.zones.forEach(z => { if (z.name.toLowerCase().includes(q) || m.name.toLowerCase().includes(q)) results.push({ title:z.name + ' (' + m.name + ')', page:'maps', desc:z.desc.substring(0,80)+'...' }); }); });
+    // Search bug fixes
+    ['Game Lag / Frame Drop','Login Failed','UC Purchase Failed','App Crashes','No Footstep Sound'].forEach(b => { if (b.toLowerCase().includes(q)) results.push({ title:b, page:'bug-fixes', desc:'Bug fix available — tap to view solution.' }); });
+
+    if (!results.length) { resultsDiv.innerHTML = '<div class="p-4 text-sm text-gray-400">No results found.</div>'; }
+    else {
+        resultsDiv.innerHTML = results.map(r => `
+            <div class="p-3 hover:bg-gray-50 dark:hover:bg-dark-600 cursor-pointer border-b border-gray-100 dark:border-gray-600 last:border-0" onclick="navigateTo('${r.page}');document.getElementById('search-results').classList.add('hidden');document.getElementById('global-search').value='';">
+                <div class="text-sm font-semibold">${r.title}</div>
+                <div class="text-xs text-gray-400">${r.desc}</div>
+            </div>`).join('');
+    }
+    resultsDiv.classList.remove('hidden');
+}
+function handleMobileSearch() {
+    const q = document.getElementById('mobile-search').value.toLowerCase().trim();
+    if (q.length < 3) return;
+    // Simple redirect: if matches a weapon, go to guns; else go to first matching page
+    const gunMatch = weapons.find(w => w.name.toLowerCase().includes(q));
+    if (gunMatch) { navigateTo('guns'); document.getElementById('gun-search').value = q; filterGuns(); return; }
+    const codeMatch = redeemCodes.find(c => c.code.toLowerCase().includes(q));
+    if (codeMatch) { navigateTo('codes'); return; }
+    navigateTo('home');
+}
+// Close search on outside click
+document.addEventListener('click', (e) => {
+    const sr = document.getElementById('search-results');
+    const gs = document.getElementById('global-search');
+    if (sr && gs && !sr.contains(e.target) && e.target !== gs) sr.classList.add('hidden');
+});
+
+
+/* =================================================================
+ * TOAST — Copy feedback
+ * ================================================================ */
+function showToast(msg, isSuccess) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.className = 'toast-popup ' + (isSuccess ? 'success' : '') + ' show';
+    clearTimeout(toast._timeout);
+    toast._timeout = setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('✅ Copied: ' + text, true)).catch(() => fallbackCopy(text));
+    } else { fallbackCopy(text); }
+}
+function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('✅ Copied: ' + text, true); } catch(e) { showToast('❌ Copy failed', false); }
+    document.body.removeChild(ta);
+}
+
+
+/* =================================================================
+ * CAROUSEL — Banner auto-rotation
+ * ================================================================ */
+function startCarousel() {
+    stopCarousel();
+    renderCarouselDots();
+    showSlide(currentSlide);
+    carouselTimer = setInterval(() => { currentSlide = (currentSlide + 1) % 3; showSlide(currentSlide); }, 5000);
+}
+function stopCarousel() { if (carouselTimer) { clearInterval(carouselTimer); carouselTimer = null; } }
+function prevSlide() { currentSlide = (currentSlide - 1 + 3) % 3; showSlide(currentSlide); resetCarouselTimer(); }
+function nextSlide() { currentSlide = (currentSlide + 1) % 3; showSlide(currentSlide); resetCarouselTimer(); }
+function goToSlide(n) { currentSlide = n; showSlide(n); resetCarouselTimer(); }
+function showSlide(n) {
+    document.querySelectorAll('.carousel-slide').forEach((s, i) => s.classList.toggle('active', i === n));
+    document.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === n));
+}
+function resetCarouselTimer() { stopCarousel(); carouselTimer = setInterval(() => { currentSlide = (currentSlide + 1) % 3; showSlide(currentSlide); }, 5000); }
+function renderCarouselDots() {
+    const dots = document.getElementById('carousel-dots');
+    dots.innerHTML = [0,1,2].map(i => `<span class="carousel-dot ${i===0?'active':''}" onclick="goToSlide(${i})"></span>`).join('');
+}
+
+
+/* =================================================================
+ * HOME PAGE CONTENT
+ * ================================================================ */
+function renderHomeCodes() {
+    const active = redeemCodes.filter(c => c.isActive).slice(0, 4);
+    document.getElementById('home-codes-preview').innerHTML = active.map(c => `
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 ${c !== active[active.length-1] ? 'border-b border-gray-100 dark:border-gray-600 pb-3 mb-3' : ''}">
+            <div>
+                <span class="inline-block text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-semibold mr-2">ACTIVE</span>
+                <code class="text-sm font-bold text-bgmi-500">${c.code}</code>
+                <span class="text-xs text-gray-500 dark:text-gray-400 ml-2">${c.reward}</span>
+            </div>
+            <button onclick="copyText('${c.code}')" class="flex-shrink-0 text-xs bg-bgmi-500 text-white px-4 py-1.5 rounded-full hover:bg-bgmi-600 transition-colors btn-glow">Copy</button>
+        </div>`).join('');
+}
+
+function renderHomeWeapons() {
+    const quick = weapons.filter(w => ['M416','AKM','AWM','UMP45','Vector','Mini14'].includes(w.name));
+    document.getElementById('home-weapons').innerHTML = quick.map(w => `
+        <div class="card-hover bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-4 text-center cursor-pointer" onclick="navigateTo('guns')">
+            <div class="text-2xl mb-1">${w.img}</div>
+            <div class="text-xs font-bold">${w.name}</div>
+            <div class="text-[10px] text-gray-400">${w.category}</div>
+        </div>`).join('');
+}
+
+
+/* =================================================================
+ * CODES PAGE — Full table
+ * ================================================================ */
+function renderCodesTable() {
+    const tbody = document.getElementById('codes-table-body');
+    tbody.innerHTML = redeemCodes.map(c => `
+        <tr class="border-b border-gray-100 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-dark-600 transition-colors">
+            <td class="px-4 py-3"><code class="text-sm font-bold text-bgmi-500">${c.code}</code></td>
+            <td class="px-4 py-3 text-sm">${c.reward}</td>
+            <td class="px-4 py-3 text-xs text-gray-500">${c.expiry}</td>
+            <td class="px-4 py-3"><span class="text-xs px-2 py-0.5 rounded-full font-semibold ${c.isActive ? 'code-badge-active' : 'code-badge-expired'}">${c.isActive ? 'Active' : 'Expired'}</span></td>
+            <td class="px-4 py-3"><button onclick="copyText('${c.code}')" class="text-xs bg-bgmi-500 text-white px-3 py-1.5 rounded-full hover:bg-bgmi-600 transition-colors" ${!c.isActive ? 'disabled style="opacity:0.4;cursor:not-allowed"' : ''}>Copy</button></td>
+        </tr>`).join('');
+}
+
+
+/* =================================================================
+ * GUNS PAGE — Weapon grid with search & category filter
+ * ================================================================ */
+function filterGunsByCategory(cat) {
+    currentGunCategory = cat;
+    document.querySelectorAll('.cat-tab').forEach(b => {
+        b.classList.toggle('bg-bgmi-500', b.dataset.cat === cat);
+        b.classList.toggle('text-white', b.dataset.cat === cat);
+        b.classList.toggle('bg-gray-200', b.dataset.cat !== cat);
+        b.classList.toggle('dark:bg-dark-600', b.dataset.cat !== cat);
+        b.classList.toggle('text-gray-700', b.dataset.cat !== cat);
+        b.classList.toggle('dark:text-gray-300', b.dataset.cat !== cat);
+        b.classList.toggle('hover:bg-bgmi-100', b.dataset.cat !== cat);
+        b.classList.toggle('dark:hover:bg-bgmi-900/30', b.dataset.cat !== cat);
+    });
+    renderGunsGrid();
+}
+function filterGuns() {
+    currentGunSearch = document.getElementById('gun-search').value.toLowerCase().trim();
+    renderGunsGrid();
+}
+function renderGunsGrid() {
+    let list = weapons;
+    if (currentGunCategory !== 'all') list = list.filter(w => w.category === currentGunCategory);
+    if (currentGunSearch) list = list.filter(w => w.name.toLowerCase().includes(currentGunSearch));
+    if (!list.length) {
+        document.getElementById('guns-grid').innerHTML = '<div class="col-span-full text-center py-12 text-gray-400">No weapons found. Try a different search.</div>';
+        return;
+    }
+    const scopeLabels = { third:'3rd Person', first:'1st Person', redDot:'Red Dot', twoX:'2×', fourX:'4×', sixX:'6×', eightX:'8×' };
+    document.getElementById('guns-grid').innerHTML = list.map(w => `
+        <div class="weapon-card card-hover bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-5" data-name="${w.name.toLowerCase()}">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="text-3xl">${w.img}</span>
+                <div>
+                    <h3 class="font-bold text-lg">${w.name}</h3>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-bgmi-50 text-bgmi-600 dark:bg-bgmi-900/30 dark:text-bgmi-300 font-semibold">${w.category}</span>
+                </div>
+            </div>
+            <!-- Damage Table -->
+            <div class="table-wrap mb-3">
+                <table class="w-full text-xs border-collapse">
+                    <thead><tr class="bg-gray-50 dark:bg-dark-600"><th class="px-2 py-1 text-left">Body</th><th class="px-2 py-1 text-left">Head</th><th class="px-2 py-1 text-left">Limbs</th><th class="px-2 py-1 text-left">Fire Rate</th></tr></thead>
+                    <tbody><tr><td class="px-2 py-1 font-bold text-red-500">${w.damage.body}</td><td class="px-2 py-1 font-bold text-red-600">${w.damage.head}</td><td class="px-2 py-1">${w.damage.limbs}</td><td class="px-2 py-1">${w.fireRate}</td></tr></tbody>
+                </table>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mb-2"><strong>Recoil:</strong> ${w.recoil}</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mb-2"><strong>Best Attachments:</strong> ${w.attachments}</p>
+            <p class="text-xs text-gray-600 dark:text-gray-300 bg-bgmi-50 dark:bg-bgmi-900/20 rounded-xl p-3">💡 ${w.tip}</p>
+        </div>`).join('');
+}
+
+
+/* =================================================================
+ * SENSITIVITY PAGE
+ * ================================================================ */
+function switchSensDevice(dev) {
+    currentSensDevice = dev;
+    document.querySelectorAll('.sens-dev-btn').forEach(b => {
+        b.classList.toggle('bg-bgmi-500', b.dataset.dev === dev); b.classList.toggle('text-white', b.dataset.dev === dev);
+        b.classList.toggle('bg-gray-200', b.dataset.dev !== dev); b.classList.toggle('dark:bg-dark-600', b.dataset.dev !== dev);
+        b.classList.toggle('text-gray-700', b.dataset.dev !== dev); b.classList.toggle('dark:text-gray-300', b.dataset.dev !== dev);
+    });
+    renderSensTables();
+}
+function switchSensPreset(preset) {
+    currentSensPreset = preset;
+    document.querySelectorAll('.sens-preset-btn').forEach(b => {
+        b.classList.toggle('bg-green-500', b.dataset.preset === preset); b.classList.toggle('text-white', b.dataset.preset === preset);
+        b.classList.toggle('bg-gray-200', b.dataset.preset !== preset); b.classList.toggle('dark:bg-dark-600', b.dataset.preset !== preset);
+        b.classList.toggle('text-gray-700', b.dataset.preset !== preset); b.classList.toggle('dark:text-gray-300', b.dataset.preset !== preset);
+    });
+    renderSensTables();
+}
+function renderSensTables() {
+    const data = sensitivityData[currentSensDevice][currentSensPreset];
+    const scopeLabels = { third:'3rd Person', first:'1st Person', redDot:'Red Dot / Holographic', twoX:'2× Scope', fourX:'4× Scope', sixX:'6× Scope', eightX:'8× Scope' };
+    const buildTable = (title, key) => `
+        <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-5">
+            <h3 class="font-bold text-sm mb-3">${title}</h3>
+            <div class="table-wrap">
+                <table class="w-full text-sm">
+                    <thead><tr class="bg-gray-50 dark:bg-dark-600"><th class="px-3 py-2 text-left text-xs">Scope</th><th class="px-3 py-2 text-right text-xs">Value</th><th class="px-3 py-2 text-right text-xs">Bar</th></tr></thead>
+                    <tbody>${Object.entries(data[key]).map(([scope,val]) => `
+                        <tr class="border-b border-gray-50 dark:border-gray-600">
+                            <td class="px-3 py-2 text-xs">${scopeLabels[scope]}</td>
+                            <td class="px-3 py-2 text-right font-bold text-bgmi-500">${val}%</td>
+                            <td class="px-3 py-2"><div class="h-2 bg-gray-200 dark:bg-dark-500 rounded-full overflow-hidden"><div class="h-full bg-bgmi-500 rounded-full" style="width:${val/4}%"></div></div></td>
+                        </tr>`).join('')}</tbody>
+                </table>
+            </div>
+        </div>`;
+    document.getElementById('sens-tables').innerHTML = buildTable('📷 Camera Sensitivity (Free Look)', 'camera') + buildTable('🔄 Gyroscope Sensitivity', 'gyro') + buildTable('🎯 ADS Sensitivity', 'ads');
+}
+
+
+/* =================================================================
+ * MAPS PAGE
+ * ================================================================ */
+function switchMap(map) {
+    currentMap = map;
+    document.querySelectorAll('.map-tab').forEach(b => {
+        b.classList.toggle('bg-bgmi-500', b.dataset.map === map); b.classList.toggle('text-white', b.dataset.map === map);
+        b.classList.toggle('bg-gray-200', b.dataset.map !== map); b.classList.toggle('dark:bg-dark-600', b.dataset.map !== map);
+        b.classList.toggle('text-gray-700', b.dataset.map !== map); b.classList.toggle('dark:text-gray-300', b.dataset.map !== map);
+    });
+    renderMapContent();
+}
+function renderMapContent() {
+    const m = mapsData[currentMap];
+    const typeColors = { hot:'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300', loot:'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300', camp:'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300' };
+    const typeIcons = { hot:'🔥 Hot Drop', loot:'📦 Loot Zone', camp:'🏕️ Camp Spot' };
+    document.getElementById('map-content').innerHTML = `
+        <div class="bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-6 mb-4">
+            <h2 class="text-xl font-bold">${m.name}</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400">${m.size} · ${m.description}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${m.zones.map(z => `
+                <div class="card-hover bg-white dark:bg-dark-700 rounded-2xl border border-gray-100 dark:border-gray-600 p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="map-dot w-3 h-3 bg-bgmi-500 rounded-full inline-block"></span>
+                        <h3 class="font-bold text-sm">${z.name}</h3>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${typeColors[z.type]}">${typeIcons[z.type]}</span>
+                    </div>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">${z.desc}</p>
+                </div>`).join('')}
+        </div>`;
+}
+
+
+/* =================================================================
+ * ACCORDION — Bug fixes expand/collapse
+ * ================================================================ */
+function toggleAccordion(btn) {
+    const content = btn.nextElementSibling;
+    const arrow = btn.querySelector('.accordion-arrow');
+    const isOpen = content.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+    document.querySelectorAll('.accordion-arrow').forEach(a => a.style.transform = 'rotate(0deg)');
+    if (!isOpen) {
+        content.classList.add('open');
+        arrow.style.transform = 'rotate(180deg)';
+    }
+}
+
+
+/* =================================================================
+ * TOGGLE SEARCH ON MOBILE
+ * ================================================================ */
+function toggleSearch() {
+    const mobileSearch = document.getElementById('mobile-search');
+    const menu = document.getElementById('mobile-menu');
+    if (menu.classList.contains('hidden')) {
+        toggleMobileMenu();
+    }
+    setTimeout(() => mobileSearch.focus(), 300);
+}
+</script>
+
+</body>
+</html>
